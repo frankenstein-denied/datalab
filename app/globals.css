@@ -175,6 +175,8 @@ tbody tr:hover { background: #fcfbff; }
 .topbar .dataset-label::before { display: inline-block; margin-right: 8px; }
 .institution-marks { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
 .institution-marks img { display: block; width: 36px; height: 36px; object-fit: contain; }
+.institution-seal-crop { display: block; overflow: hidden; width: 36px; height: 36px; }
+.institution-seal-crop img { transform: scale(1.02974); }
 .institution-label { padding: 5px 8px; background: #f4eef3; border-radius: 6px; color: #6e344b; font-size: .78rem; }
 .import-panel { display: grid; gap: 14px; margin-bottom: 20px; }
 .import-panel h2 { margin-bottom: 4px; }
