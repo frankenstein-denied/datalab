@@ -1,0 +1,42 @@
+{
+  "name": "data-lab",
+  "productName": "Data Lab",
+  "description": "A desktop workspace for exploring and analyzing CSV datasets.",
+  "author": "Data Lab project contributors",
+  "version": "0.1.0",
+  "private": true,
+  "main": "desktop/main.cjs",
+  "config": { "forge": "./forge.config.cjs" },
+  "scripts": {
+    "predev": "node scripts/prepare-swc.cjs",
+    "dev": "next dev --webpack --hostname 127.0.0.1",
+    "prebuild": "node scripts/prepare-swc.cjs",
+    "build": "next build --webpack",
+    "test": "node --experimental-strip-types --test tests/workflow.test.mjs",
+    "prestart": "node scripts/prepare-swc.cjs",
+    "start": "next start --hostname 127.0.0.1",
+    "predesktop:build": "node scripts/prepare-swc.cjs",
+    "desktop:build": "node scripts/build-desktop.cjs",
+    "desktop:open": "electron .",
+    "desktop:make": "npm run desktop:build && electron-forge make --platform win32 --arch x64"
+  },
+  "engines": {
+    "node": ">=22.17.0"
+  },
+  "dependencies": {
+    "@next/swc-wasm-nodejs": "16.5.3",
+    "electron-squirrel-startup": "1.0.1",
+    "next": "16.5.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@electron-forge/cli": "8.0.1",
+    "@electron-forge/maker-squirrel": "8.0.1",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "electron": "45.6.2",
+    "typescript": "^5.9.0"
+  }
+}
